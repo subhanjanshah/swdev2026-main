@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Add Course</title>
+    <script>
+        function sendCourse(form) {
+            const name = form.name.value;
+            const credit = form.credit.value;
+
+            const course = { 
+                name: name,
+                credit: parseInt(credit, 10) 
+            };
+
+            fetch('/rest/students/addcourse', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(course)
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('Course added successfully!');
+                    form.reset();
+                } else {
+                    alert('Failed to add course.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred while adding the course.');
+            });
+        }
+    </script>    
+</head>
+<body>
+    <h1>Add Course</h1>
+    <form onsubmit="return false;">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="credit">Credit:</label>
+        <input type="number" id="credit" name="credit" required><br><br>
+
+        <input type="button" value="Add Course" onclick="sendCourse(this.form);">
+    </form>
+</body>
+</html>
